@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/19808524-545c-4d2a-bdf0-2a29ee638691
 
 <h1 align="center">Kinatik</h1>
 <p align="center">
-  <a href="https://github.com/Ullas-browny/kinatik#readme">▶ Watch the demo video on GitHub</a>
+  <a href="https://github.com/ullas-ac/kinatik#readme">▶ Watch the demo video on GitHub</a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ No install? Run it once with `npx kinatik start --open`. Works on macOS, Linux a
 
 ```bash
 # Contributors only: clone the repo, then install and build
-git clone https://github.com/Ullas-browny/kinatik.git && cd kinatik
+git clone https://github.com/ullas-ac/kinatik.git && cd kinatik
 npm install
 npm run build
 node ./bin/kinatik.js start --open

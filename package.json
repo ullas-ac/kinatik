@@ -1,14 +1,14 @@
 {
   "name": "kinatik",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Local-first minimal agentic workflow studio and CLI",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ullas-browny/kinatik.git"
+    "url": "git+https://github.com/ullas-ac/kinatik.git"
   },
-  "homepage": "https://github.com/Ullas-browny/kinatik#readme",
+  "homepage": "https://github.com/ullas-ac/kinatik#readme",
   "bugs": {
-    "url": "https://github.com/Ullas-browny/kinatik/issues"
+    "url": "https://github.com/ullas-ac/kinatik/issues"
   },
   "license": "FSL-1.1-ALv2",
   "author": "Ullas",
