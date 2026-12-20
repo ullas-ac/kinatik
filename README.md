@@ -7,6 +7,9 @@ https://github.com/user-attachments/assets/19808524-545c-4d2a-bdf0-2a29ee638691
 </p>
 
 <h1 align="center">Kinatik</h1>
+<p align="center">
+  <a href="https://github.com/Ullas-browny/kinatik#readme">▶ Watch the demo video on GitHub</a>
+</p>
 
 <p align="center">
   Local-first, minimal agentic workflow studio and execution CLI built with Fastify, React, React Flow, and Node.js (<code>&gt;=22.5.0</code>, built-in <code>node:sqlite</code>).
@@ -44,29 +47,27 @@ Design multi-agent workflows visually, connect MCP servers with per-node tool al
 ## Quick Start
 
 ```bash
-# Install dependencies & build server + client
-npm install
-npm run build
-
-# Start Kinatik Studio locally and open in browser
-node ./bin/kinatik.js start --open
-```
-
-Or link the CLI globally:
-
-```bash
-npm link
+npm install -g kinatik
 kinatik init                  # Initialize ~/.kinatik/kinatik.db
 kinatik start --open          # Launch daemon on http://127.0.0.1:4180
 kinatik status                # Verify /api/health
 kinatik export <flowId>       # Export flow JSON (secrets stripped)
 ```
 
+No install? Run it once with `npx kinatik start --open`. Works on macOS, Linux and Windows.
+
 ---
 
 ## Development & Testing
 
 ```bash
+# Contributors only: clone the repo, then install and build
+git clone https://github.com/Ullas-browny/kinatik.git && cd kinatik
+npm install
+npm run build
+node ./bin/kinatik.js start --open
+
+
 # Run server watcher & Vite dev client in separate terminals
 npm run dev:server
 npm run dev:client
