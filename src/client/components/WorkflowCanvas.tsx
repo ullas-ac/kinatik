@@ -490,8 +490,7 @@ function CanvasInner(props: WorkflowCanvasProps) {
             return;
           }
           const rawAsset =
-            e.dataTransfer.getData('application/kinatik-asset') ||
-            e.dataTransfer.getData('application/kuroflow-asset');
+            e.dataTransfer.getData('application/kinatik-asset');
           if (rawAsset) {
             try {
               const asset = JSON.parse(rawAsset) as FlowAsset;
@@ -502,8 +501,7 @@ function CanvasInner(props: WorkflowCanvasProps) {
             return;
           }
           const raw =
-            e.dataTransfer.getData('application/kinatik-item') ||
-            e.dataTransfer.getData('application/kuroflow-item');
+            e.dataTransfer.getData('application/kinatik-item');
           if (!raw) return;
           try {
             const item = JSON.parse(raw) as LibraryItem;

@@ -220,7 +220,7 @@ export async function buildKinatikServer(
     store.getSessionUser(getSessionToken(headers));
 
   const getRequestUserId = (headers: Record<string, unknown>): string | undefined => {
-    const previewHeader = headers['x-kinatik-user-id'] ?? headers['x-kuroflow-user-id'];
+    const previewHeader = headers['x-kinatik-user-id'];
     const previewId = typeof previewHeader === 'string' && previewHeader.trim() ? previewHeader.trim() : undefined;
     const sessionUser = getSessionUser(headers);
     if (sessionUser) {
@@ -231,7 +231,7 @@ export async function buildKinatikServer(
   };
 
   const isDryRunRequest = (headers: Record<string, unknown>): boolean =>
-    (headers['x-kinatik-dry-run'] ?? headers['x-kuroflow-dry-run']) === 'true';
+    headers['x-kinatik-dry-run'] === 'true';
 
   // Enforce workspace role permissions using the resolved session or active workspace user.
   const canEdit = (userIdHeader: unknown): boolean => {

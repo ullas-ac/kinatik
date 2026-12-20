@@ -135,14 +135,12 @@ export function resolveEmailOAuthCredentials(
       raw?.config.googleClientId ||
       (raw?.config.oauthProvider === 'google' ? raw?.config.oauthClientId : '') ||
       process.env.KINATIK_GOOGLE_OAUTH_CLIENT_ID ||
-      process.env.KUROFLOW_GOOGLE_OAUTH_CLIENT_ID ||
       ''
     ).trim();
     const clientSecret = (
       raw?.secrets.googleClientSecret ||
       raw?.secrets.oauthClientSecret ||
       process.env.KINATIK_GOOGLE_OAUTH_CLIENT_SECRET ||
-      process.env.KUROFLOW_GOOGLE_OAUTH_CLIENT_SECRET ||
       ''
     ).trim();
     return { clientId, ...(clientSecret ? { clientSecret } : {}) };
@@ -152,14 +150,12 @@ export function resolveEmailOAuthCredentials(
     raw?.config.microsoftClientId ||
     (raw?.config.oauthProvider === 'microsoft' ? raw?.config.oauthClientId : '') ||
     process.env.KINATIK_MICROSOFT_OAUTH_CLIENT_ID ||
-    process.env.KUROFLOW_MICROSOFT_OAUTH_CLIENT_ID ||
     ''
   ).trim();
   const clientSecret = (
     raw?.secrets.microsoftClientSecret ||
     raw?.secrets.oauthClientSecret ||
     process.env.KINATIK_MICROSOFT_OAUTH_CLIENT_SECRET ||
-    process.env.KUROFLOW_MICROSOFT_OAUTH_CLIENT_SECRET ||
     ''
   ).trim();
   return { clientId, ...(clientSecret ? { clientSecret } : {}) };

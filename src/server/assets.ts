@@ -11,7 +11,7 @@ export const MAX_UPLOAD_ASSET_BYTES = 25 * 1024 * 1024;
  * Resolve local directory storing uploaded input attachments and generated output assets.
  */
 export function getAssetsDir(): string {
-  return process.env.KINATIK_ASSETS_DIR || process.env.KUROFLOW_ASSETS_DIR || path.join(getKinatikHome(), 'assets');
+  return process.env.KINATIK_ASSETS_DIR || path.join(getKinatikHome(), 'assets');
 }
 
 /**

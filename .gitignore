@@ -5,7 +5,6 @@ dist/
 
 # Local runtime state & databases (kept in ~/.kinatik by default)
 .kinatik/
-.kuroflow/
 *.db
 *.db-shm
 *.db-wal

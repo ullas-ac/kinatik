@@ -35,32 +35,24 @@ import {
 import { rollupRunTelemetry } from '../shared/pricing.js';
 
 /**
- * Resolve the local Kinatik data directory (~/.kinatic), auto-migrating any legacy ~/.kinatic
- * or ~/.kuroflow workspace on first boot so saved workflows, credentials, and assets are preserved.
+ * Resolve the local Kinatik data directory (~/.kinatik), auto-migrating any legacy ~/.kinatic
+ * workspace on first boot so saved workflows, credentials, and assets are preserved.
  */
 export function getKinatikHome(): string {
-  const configuredHome = process.env.KINATIK_HOME || process.env.KUROFLOW_HOME;
+  const configuredHome = process.env.KINATIK_HOME;
   if (configuredHome) {
     return configuredHome;
   }
 
   const kinatikDir = path.join(os.homedir(), '.kinatik');
   if (!fs.existsSync(kinatikDir)) {
-    const legacyCandidates = [
-      path.join(os.homedir(), '.kinatic'),
-      path.join(os.homedir(), '.kuroflow'),
-    ];
-    const legacyDir = legacyCandidates.find((dir) => fs.existsSync(dir));
-    if (legacyDir) {
+    const legacyDir = path.join(os.homedir(), '.kinatic');
+    if (fs.existsSync(legacyDir)) {
       try {
         fs.mkdirSync(kinatikDir, { recursive: true });
         for (const entry of fs.readdirSync(legacyDir)) {
           const srcPath = path.join(legacyDir, entry);
-          const destName = entry.startsWith('kuroflow.db')
-            ? entry.replace('kuroflow.db', 'kinatik.db')
-            : entry.startsWith('kinatic.db')
-              ? entry.replace('kinatic.db', 'kinatik.db')
-              : entry;
+          const destName = entry.startsWith('kinatic.db') ? entry.replace('kinatic.db', 'kinatik.db') : entry;
           const destPath = path.join(kinatikDir, destName);
           fs.cpSync(srcPath, destPath, { recursive: true, errorOnExist: false });
         }
@@ -72,9 +64,9 @@ export function getKinatikHome(): string {
   return kinatikDir;
 }
 
-/** Resolve the SQLite database path, honoring KINATIK_DB_PATH / KUROFLOW_DB_PATH for tests or custom installs. */
+/** Resolve the SQLite database path, honoring KINATIK_DB_PATH for tests or custom installs. */
 export function getDefaultDbPath(): string {
-  const envDbPath = process.env.KINATIK_DB_PATH || process.env.KUROFLOW_DB_PATH;
+  const envDbPath = process.env.KINATIK_DB_PATH;
   if (envDbPath) {
     return envDbPath;
   }
