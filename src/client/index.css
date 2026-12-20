@@ -1,0 +1,431 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --kn-bg: #07080C;
+  --kn-surface-low: rgba(16, 18, 26, 0.78);
+  --kn-surface-lowest: rgba(11, 12, 18, 0.88);
+  --kn-surface-container: rgba(26, 29, 41, 0.85);
+  --kn-text: #F5F5F7;
+  --kn-text-muted: #8E92A4;
+  --kn-outline-variant: rgba(255, 255, 255, 0.08);
+  --kn-outline-strong: rgba(255, 255, 255, 0.16);
+  --kn-accent: #5E5CE6;
+  --kn-accent-hover: #6D6BF0;
+  --kn-accent-soft: #818CF8;
+  --kn-success: #30D158;
+  --kn-warning: #FFD60A;
+  --kn-error: #FF453A;
+  --kn-error-container: rgba(255, 69, 58, 0.14);
+  --kn-on-error-container: #FF8A80;
+  --kn-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.light-mode {
+  color-scheme: light;
+  --kn-bg: #F5F6FA;
+  --kn-surface-low: rgba(255, 255, 255, 0.84);
+  --kn-surface-lowest: rgba(248, 249, 252, 0.94);
+  --kn-surface-container: rgba(235, 238, 245, 0.9);
+  --kn-text: #11131A;
+  --kn-text-muted: #5F667A;
+  --kn-outline-variant: rgba(15, 23, 42, 0.09);
+  --kn-outline-strong: rgba(15, 23, 42, 0.16);
+  --kn-accent: #4F4AE2;
+  --kn-accent-hover: #433ECA;
+  --kn-accent-soft: #4F4AE2;
+  --kn-success: #1F9D4C;
+  --kn-warning: #C27803;
+  --kn-error: #DC2626;
+  --kn-error-container: rgba(220, 38, 38, 0.1);
+  --kn-on-error-container: #B91C1C;
+  --kn-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 146, 164, 0.22) transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--kn-bg);
+  color: var(--kn-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.overview-bg {
+  background-color: var(--kn-bg);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(94, 92, 230, 0.16), transparent 70%),
+    radial-gradient(circle 420px at 85% 20%, rgba(48, 209, 88, 0.07), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.light-mode .overview-bg {
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(79, 74, 226, 0.09), transparent 70%),
+    radial-gradient(circle 420px at 85% 20%, rgba(31, 157, 76, 0.06), transparent 70%),
+    radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+}
+
+.studio-canvas {
+  background-color: var(--kn-bg);
+  background-image:
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(94, 92, 230, 0.12), transparent 70%),
+    radial-gradient(circle 360px at 14% 75%, rgba(48, 209, 88, 0.06), transparent 70%);
+}
+
+.light-mode .studio-canvas {
+  background-color: var(--kn-bg);
+  background-image:
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(79, 74, 226, 0.08), transparent 70%),
+    radial-gradient(circle 360px at 14% 75%, rgba(31, 157, 76, 0.04), transparent 70%);
+}
+
+.panel-surface {
+  background: var(--kn-surface-low);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--kn-outline-variant);
+  box-shadow: var(--kn-shadow);
+}
+
+.gloss-header {
+  background: var(--kn-surface-low);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--kn-outline-variant);
+}
+
+.gloss-card {
+  background: var(--kn-surface-low);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--kn-outline-variant);
+  box-shadow: var(--kn-shadow);
+}
+
+.gloss-node {
+  background: rgba(19, 21, 30, 0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+}
+
+.gloss-node:hover {
+  border-color: rgba(129, 140, 248, 0.55);
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.75), 0 0 0 3px rgba(94, 92, 230, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.light-mode .gloss-node {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.gloss-node-selected {
+  background: rgba(25, 28, 44, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1.5px solid #818CF8;
+  box-shadow: 0 16px 36px -10px rgba(94, 92, 230, 0.35), 0 0 0 4px rgba(94, 92, 230, 0.18);
+}
+
+.light-mode .gloss-node-selected {
+  background: rgba(244, 246, 255, 0.98);
+  border: 1.5px solid #4F4AE2;
+  box-shadow: 0 14px 32px -10px rgba(79, 74, 226, 0.22), 0 0 0 4px rgba(79, 74, 226, 0.12);
+}
+
+.gloss-cta {
+  background: linear-gradient(180deg, var(--kn-accent-hover) 0%, var(--kn-accent) 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px -4px rgba(94, 92, 230, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.gloss-cta:hover:not(:disabled) {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(94, 92, 230, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.gloss-cta:active:not(:disabled) {
+  transform: translateY(0) scale(0.965);
+  box-shadow: 0 2px 8px -2px rgba(94, 92, 230, 0.45);
+}
+
+/* Place base input width inside @layer components so Tailwind utility classes (w-28, w-auto) override cleanly without flex collapse. */
+@layer components {
+  .kn-input {
+    width: 100%;
+    background: var(--kn-surface-lowest);
+    border: 1px solid var(--kn-outline-variant);
+    color: var(--kn-text);
+    border-radius: 10px;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .kn-input:focus {
+    outline: none;
+    border-color: var(--kn-accent-soft);
+    box-shadow: 0 0 0 3px rgba(94, 92, 230, 0.16);
+  }
+}
+
+@keyframes flowPulse {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.edge-running {
+  stroke-dasharray: 6 5;
+  animation: flowPulse 0.85s linear infinite;
+}
+
+@keyframes spinSmooth {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.node-ring-spin {
+  animation: spinSmooth 1.05s cubic-bezier(0.45, 0.15, 0.55, 0.85) infinite;
+  will-change: transform;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideBottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalSpring {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page {
+  animation: pageFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-left {
+  animation: drawerSlideLeft 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-right {
+  animation: drawerSlideRight 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-drawer-bottom {
+  animation: drawerSlideBottom 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-modal {
+  animation: modalSpring 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gloss-card {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kn-interactive-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--kn-outline-strong);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
+}
+
+/* Apple HIG pointing-device & tactile feedback: restore semantic cursors, crisp hover highlight, and responsive press scale */
+button:not(:disabled),
+a[href],
+select:not(:disabled),
+summary,
+[role="button"]:not([aria-disabled="true"]),
+[role="switch"]:not(:disabled),
+[role="tab"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+input[type="file"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):not(.gloss-cta):hover {
+  filter: brightness(1.08);
+}
+
+button:not(:disabled):not(.gloss-cta):active,
+[role="button"]:not([aria-disabled="true"]):active {
+  transform: scale(0.965);
+}
+
+a[href]:hover {
+  opacity: 0.9;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(:disabled),
+textarea:not(:disabled) {
+  cursor: text;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[role="switch"]:focus-visible {
+  outline: 2px solid var(--kn-accent-soft);
+  outline-offset: 2px;
+}
+
+.kn-interactive-card {
+  cursor: pointer;
+}
+
+.kn-interactive-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* React Flow theme integration: force transparent canvas layers so .studio-canvas theme background shows through */
+.react-flow {
+  --xy-background-color: transparent;
+  background: transparent !important;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.react-flow__background {
+  --xy-background-color: transparent;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.react-flow__node {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: grab;
+}
+
+.react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+.react-flow__handle {
+  cursor: crosshair !important;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.react-flow__node-toolbar {
+  animation: modalSpring 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fix: React Flow elevates selected edge SVGs (including 20px .react-flow__edge-interaction) to z-index 1000, so edge labels must sit above 1000 to keep Feedback -/+ and Disconnect clickable. */
+.react-flow__edgelabel-renderer {
+  z-index: 2000 !important;
+  pointer-events: none;
+}
+
+.react-flow__connection-path {
+  stroke: #818cf8;
+  stroke-width: 1.75;
+}
