@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/19808524-545c-4d2a-bdf0-2a29ee638691
+
 <p align="center">
   <img src="./public/kinatik-logo-192.png" alt="Kinatik" width="88" height="88" />
 </p>
