@@ -8,6 +8,7 @@ https://github.com/user-attachments/assets/19808524-545c-4d2a-bdf0-2a29ee638691
 
 <h1 align="center">Kinatik</h1>
 <p align="center">
+  <a href="https://ullas-ac.github.io/kinatik/">📖 Documentation</a> ·
   <a href="https://github.com/ullas-ac/kinatik#readme">▶ Watch the demo video on GitHub</a>
 </p>
 

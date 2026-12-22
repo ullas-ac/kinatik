@@ -22,7 +22,7 @@ export default defineConfig({
       { text: 'MCP & Tools', link: '/mcp-and-tools' },
       { text: 'Integrations', link: '/integrations-messaging-email' },
       { text: 'Security', link: '/accounts-and-security' },
-      { text: 'npm (v0.1.4)', link: 'https://www.npmjs.com/package/kinatik' },
+      { text: 'npm (v0.1.5)', link: 'https://www.npmjs.com/package/kinatik' },
     ],
     sidebar: [
       {

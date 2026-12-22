@@ -1,12 +1,12 @@
 {
   "name": "kinatik",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Local-first minimal agentic workflow studio and CLI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ullas-ac/kinatik.git"
   },
-  "homepage": "https://github.com/ullas-ac/kinatik#readme",
+  "homepage": "https://ullas-ac.github.io/kinatik/",
   "bugs": {
     "url": "https://github.com/ullas-ac/kinatik/issues"
   },
